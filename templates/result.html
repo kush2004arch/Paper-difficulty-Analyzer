@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paper Analysis</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+
+        /* =====================================
+           GLOBAL
+        ===================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            background: #f4f6f9;
+
+            color: #222;
+
+        }
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: 40px auto;
+
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .header {
+
+            background: white;
+
+            padding: 28px;
+
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .header h1 {
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .header p {
+
+            color: #777;
+
+        }
+
+
+        /* =====================================
+           STATISTICS
+        ===================================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+
+        }
+
+
+        .card:hover {
+
+            transform: translateY(-4px);
+
+        }
+
+
+        .card h2 {
+
+            font-size: 32px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .card p {
+
+            color: #777;
+
+        }
+
+
+        /* =====================================
+           DIFFICULTY DISTRIBUTION
+        ===================================== */
+
+        .difficulty-section {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .difficulty-section h2 {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .bar-container {
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .bar-title {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+            font-weight: 500;
+
+        }
+
+
+        .bar {
+
+            width: 100%;
+
+            height: 14px;
+
+            background: #e5e5e5;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+        }
+
+
+        .bar-fill {
+
+            height: 100%;
+
+            border-radius: 10px;
+
+            transition: width 0.8s ease;
+
+        }
+
+
+        .easy-bar {
+
+            background: #4caf50;
+
+        }
+
+
+        .medium-bar {
+
+            background: #ff9800;
+
+        }
+
+
+        .hard-bar {
+
+            background: #f44336;
+
+        }
+
+
+        /* =====================================
+           CHART
+        ===================================== */
+
+        .chart-section {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .chart-section h2 {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .chart-container {
+
+            position: relative;
+
+            width: 100%;
+
+            max-width: 500px;
+
+            height: 400px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================
+           OVERALL DIFFICULTY
+        ===================================== */
+
+        .overall {
+
+            text-align: center;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .overall h2 {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .overall-result {
+
+            font-size: 38px;
+
+            font-weight: bold;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* =====================================
+           SUMMARY
+        ===================================== */
+
+        .summary-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-top: 20px;
+
+        }
+
+
+        .summary-grid div {
+
+            background: #f5f5f5;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+        }
+
+
+        .summary-grid h3 {
+
+            font-size: 28px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .summary-grid p {
+
+            color: #666;
+
+        }
+
+
+        /* =====================================
+           QUESTION ANALYSIS
+        ===================================== */
+
+        .questions-section {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .questions-section h2 {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .question {
+
+            border: 1px solid #ddd;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            margin-bottom: 15px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .question:hover {
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.06);
+
+        }
+
+
+        .question-text {
+
+            margin-bottom: 15px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================
+           DIFFICULTY BADGES
+        ===================================== */
+
+        .difficulty {
+
+            display: inline-block;
+
+            padding: 6px 13px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+        }
+
+
+        .easy {
+
+            background: #dff5e1;
+
+            color: #2e7d32;
+
+        }
+
+
+        .medium {
+
+            background: #fff0d5;
+
+            color: #ef6c00;
+
+        }
+
+
+        .hard {
+
+            background: #ffe0e0;
+
+            color: #c62828;
+
+        }
+
+
+        .unknown {
+
+            background: #eeeeee;
+
+            color: #555;
+
+        }
+
+
+        /* =====================================
+           SCORE
+        ===================================== */
+
+        .question-score {
+
+            display: inline-block;
+
+            margin-left: 10px;
+
+            color: #666;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================
+           BUTTON
+        ===================================== */
+
+        .back-btn {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 12px 20px;
+
+            background: #222;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #444;
+
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 800px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .container {
+
+                width: 94%;
+
+                margin: 20px auto;
+
+            }
+
+
+            .summary-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .chart-container {
+
+                height: 320px;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .stats {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .header,
+            .difficulty-section,
+            .chart-section,
+            .overall,
+            .questions-section {
+
+                padding: 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =====================================
+*         HEADER*
+*    ===================================== -->
+
+    <div class="header">
+
+        <h1>
+            📊 Examination Paper Analysis
+        </h1>
+
+
+        <p>
+
+            File:
+
+            <strong>
+                {{ filename }}
+            </strong>
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================
+*         STATISTICS*
+*    ===================================== -->
+
+    <div class="stats">
+
+
+        <div class="card">
+
+            <h2>
+                {{ total_questions }}
+            </h2>
+
+            <p>
+                Total Questions
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>
+                {{ easy_count }}
+            </h2>
+
+            <p>
+                Easy Questions
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>
+                {{ medium_count }}
+            </h2>
+
+            <p>
+                Medium Questions
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>
+                {{ hard_count }}
+            </h2>
+
+            <p>
+                Hard Questions
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+*         DIFFICULTY DISTRIBUTION*
+*    ===================================== -->
+
+    <div class="difficulty-section">
+
+        <h2>
+            Difficulty Distribution
+        </h2>
+
+
+        <!-- EASY -->
+
+        <div class="bar-container">
+
+            <div class="bar-title">
+
+                <span>
+                    🟢 Easy
+                </span>
+
+                <span>
+                    {{ easy_percentage }}%
+                </span>
+
+            </div>
+
+
+            <div class="bar">
+
+                <div
+                    class="bar-fill easy-bar"
+                    style="width: {{ easy_percentage }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MEDIUM -->
+
+        <div class="bar-container">
+
+            <div class="bar-title">
+
+                <span>
+                    🟠 Medium
+                </span>
+
+                <span>
+                    {{ medium_percentage }}%
+                </span>
+
+            </div>
+
+
+            <div class="bar">
+
+                <div
+                    class="bar-fill medium-bar"
+                    style="width: {{ medium_percentage }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HARD -->
+
+        <div class="bar-container">
+
+            <div class="bar-title">
+
+                <span>
+                    🔴 Hard
+                </span>
+
+                <span>
+                    {{ hard_percentage }}%
+                </span>
+
+            </div>
+
+
+            <div class="bar">
+
+                <div
+                    class="bar-fill hard-bar"
+                    style="width: {{ hard_percentage }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+*         DIFFICULTY CHART*
+*    ===================================== -->
+
+    <div class="chart-section">
+
+        <h2>
+            📊 Difficulty Overview
+        </h2>
+
+
+        <div class="chart-container">
+
+            <canvas id="difficultyChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+*         OVERALL RESULT*
+*    ===================================== -->
+
+    <div class="overall">
+
+        <h2>
+            Overall Paper Difficulty
+        </h2>
+
+
+        <div class="overall-result">
+
+            {{ overall_difficulty }}
+
+        </div>
+
+
+        <div class="summary-grid">
+
+
+            <div>
+
+                <h3>
+                    {{ total_questions }}
+                </h3>
+
+                <p>
+                    Total Questions
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    {{ average_score }}
+                </h3>
+
+                <p>
+                    Average Score
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    {{ total_score }}
+                </h3>
+
+                <p>
+                    Total Score
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+*         QUESTION-WISE ANALYSIS*
+*    ===================================== -->
+
+    
+
+    <!-- =====================================
+         GENERATE SUGGESTED PAPER
+    ===================================== -->
+
+    <div class="generate-paper-section">
+        <h2>📄 Generate Suggested Question Paper</h2>
+        <p>
+            The system will use existing questions first and create rule-based
+            variations when the recommended difficulty needs additional questions.
+        </p>
+
+        <form action="/generate-paper" method="POST">
+            <input type="hidden" name="easy" value="{{ paper_suggestion.easy }}">
+            <input type="hidden" name="medium" value="{{ paper_suggestion.medium }}">
+            <input type="hidden" name="hard" value="{{ paper_suggestion.hard }}">
+
+            <button type="submit" class="generate-btn">
+                📄 Generate & Download Suggested Paper
+            </button>
+        </form>
+    </div>
+
+    <!-- =====================================
+         PAPER SUGGESTION
+    ===================================== -->
+
+    <div class="suggestion-section">
+
+        <h2>💡 Paper Suggestion</h2>
+
+        <p class="suggestion-intro">
+            Based on the current paper, the system recommends a balanced structure of
+            <strong>30% Easy, 40% Medium, and 30% Hard</strong> questions.
+        </p>
+
+        <div class="recommendation-grid">
+
+            <div class="recommendation-card">
+                <h3>🟢 Easy</h3>
+                <div class="recommendation-number">{{ paper_suggestion.easy }}</div>
+                <p>{{ paper_suggestion.easy_percentage }}% recommended</p>
+            </div>
+
+            <div class="recommendation-card">
+                <h3>🟠 Medium</h3>
+                <div class="recommendation-number">{{ paper_suggestion.medium }}</div>
+                <p>{{ paper_suggestion.medium_percentage }}% recommended</p>
+            </div>
+
+            <div class="recommendation-card">
+                <h3>🔴 Hard</h3>
+                <div class="recommendation-number">{{ paper_suggestion.hard }}</div>
+                <p>{{ paper_suggestion.hard_percentage }}% recommended</p>
+            </div>
+
+        </div>
+
+        <div class="suggestion-list">
+            <h3>Recommended Changes</h3>
+            <ul>
+                {% for suggestion in paper_suggestion.suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+<div class="questions-section">
+
+        <h2>
+            Question-wise Analysis
+        </h2>
+
+
+        {% for item in question_results %}
+
+
+        <div class="question">
+
+
+            <div class="question-text">
+
+                <strong>
+                    Question {{ loop.index }}
+                </strong>
+
+                <br>
+                <br>
+
+                {{ item.question }}
+
+            </div>
+
+
+
+            {% if item.difficulty == "Easy" %}
+
+                <span class="difficulty easy">
+                    Easy
+                </span>
+
+
+            {% elif item.difficulty == "Medium" %}
+
+                <span class="difficulty medium">
+                    Medium
+                </span>
+
+
+            {% elif item.difficulty == "Hard" %}
+
+                <span class="difficulty hard">
+                    Hard
+                </span>
+
+
+            {% else %}
+
+                <span class="difficulty unknown">
+                    Unknown
+                </span>
+
+            {% endif %}
+
+
+
+            <span class="question-score">
+
+                Difficulty Score:
+
+                <strong>
+                    {{ item.score }}
+                </strong>
+
+                &nbsp; | &nbsp;
+
+                Complexity:
+
+                <strong>
+                    {{ item.length_score }}
+                </strong>
+
+            </span>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+
+        <a
+            href="/"
+            class="back-btn">
+
+            ← Analyze Another Paper
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================
+*     CHART.JS*
+*===================================== -->
+
+<script>
+
+    const ctx =
+        document.getElementById(
+            "difficultyChart"
+        );
+
+
+    new Chart(ctx, {
+
+        type: "doughnut",
+
+
+        data: {
+
+            labels: [
+
+                "Easy",
+
+                "Medium",
+
+                "Hard"
+
+            ],
+
+
+            datasets: [{
+
+                data: [
+
+                    {{ easy_count }},
+
+                    {{ medium_count }},
+
+                    {{ hard_count }}
+
+                ],
+
+                borderWidth: 2
+
+            }]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html        /* =====================================
+           PAPER SUGGESTION
+        ===================================== */
+
+        .suggestion-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .suggestion-section h2 {
+            margin-bottom: 10px;
+        }
+
+        .suggestion-intro {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .recommendation-card {
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            background: #f7f7f7;
+            border: 1px solid #e5e5e5;
+        }
+
+        .recommendation-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .recommendation-number {
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .recommendation-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .suggestion-list {
+            background: #f8f9fa;
+            padding: 22px 25px;
+            border-radius: 12px;
+        }
+
+        .suggestion-list h3 {
+            margin-bottom: 12px;
+        }
+
+        .suggestion-list ul {
+            padding-left: 20px;
+        }
+
+        .suggestion-list li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+>

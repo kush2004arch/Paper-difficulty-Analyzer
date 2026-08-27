@@ -1,0 +1,78 @@
+
+</DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Paper Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename = 'css/style.css') }}">
+  </head>
+
+  <body>
+  <nav>
+    <div class="logo">
+      Smart Analyzer
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Previous Papers</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+  </nav>
+
+
+    <div class="container">
+      <h1>Smart Examination Paper Difficulty Analyzer</h1>
+      
+      <p>Upload your question paper to analyze its difficulty level.</p>
+
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+              <div class="upload-icon">
+                  ☁️
+              </div>
+
+              <h2>Upload Question Paper</h2>
+
+              <p>
+                  Select a PDF or DOCX file
+              </p>
+
+              <input
+                  type="file"
+                  id="paper"
+                  name="paper"
+              >
+
+              <label for="paper" class="upload-btn">
+                  Choose File
+              </label>
+
+          </div>
+
+          <br>
+
+          <button type="submit">
+              Analyze Paper
+          </button>
+
+      </form>
+    </div>
+
+    <script
+      src = "{{ url_for('static', filename = 'js/script.js') }}">
+    </script>
+  
+  </body> 
+
+</html>
