@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | Paper Difficulty Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <style>
+    
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+
+/* Hero */
+
+.about-hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #e8f1ff;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.about-hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about-hero h1 span {
+    color: #2563eb;
+}
+
+.about-hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #666;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* Cards */
+
+.about-card {
+    background: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.about-card h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+
+/* Steps */
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.step-number {
+    min-width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #2563eb;
+    color: white;
+
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.step h3 {
+    margin: 0 0 5px;
+}
+
+.step p {
+    margin: 0;
+}
+
+
+/* Difficulty */
+
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.difficulty {
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    background: #f8fafc;
+}
+
+.difficulty span {
+    font-size: 28px;
+}
+
+.difficulty h3 {
+    margin: 12px 0;
+}
+
+.difficulty p {
+    font-size: 14px;
+}
+
+
+/* Features */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    padding: 25px;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 28px;
+}
+
+.feature h3 {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.feature p {
+    font-size: 14px;
+}
+
+
+/* Technology */
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tech-list span {
+    padding: 10px 18px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+
+/* Goal */
+
+.about-goal {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.about-goal h2 {
+    font-size: 30px;
+}
+
+.about-goal p {
+    max-width: 650px;
+    margin: 15px auto;
+    color: #666;
+    line-height: 1.7;
+}
+
+.goal-text {
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111827;
+    color: white;
+}
+
+footer p {
+    margin: 5px;
+    color: #cbd5e1;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .difficulty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+}
+  </style>
+
+    <nav class="navbar">
+        <div class="logo">
+            Paper<span>Analyzer</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about" class="active">About</a>
+        </div>
+    </nav>
+
+
+    <main class="about-container">
+
+        <!-- Hero -->
+        <section class="about-hero">
+
+            <div class="hero-badge">
+                Smart Examination Tool
+            </div>
+
+            <h1>
+                About <span>Paper Difficulty Analyzer</span>
+            </h1>
+
+            <p>
+                A simple and smart web application that analyzes examination
+                question papers and identifies their difficulty levels.
+            </p>
+
+        </section>
+
+
+        <!-- About -->
+        <section class="about-card">
+
+            <h2>What is this project?</h2>
+
+            <p>
+                The Smart Examination Paper Difficulty Analyzer is a
+                web-based application designed to analyze question papers
+                and classify questions into three difficulty levels:
+                <strong>Easy</strong>, <strong>Medium</strong>, and
+                <strong>Hard</strong>.
+            </p>
+
+            <p>
+                The system extracts questions from an uploaded PDF and
+                analyzes them using predefined difficulty-related keywords.
+                This helps users quickly understand the overall difficulty
+                distribution of a question paper.
+            </p>
+
+        </section>
+
+
+        <!-- How it works -->
+        <section class="about-card">
+
+            <h2>How It Works</h2>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div>
+                        <h3>Upload</h3>
+                        <p>
+                            Upload your examination question paper in PDF format.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div>
+                        <h3>Extract</h3>
+                        <p>
+                            The system extracts questions from the uploaded paper.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div>
+                        <h3>Analyze</h3>
+                        <p>
+                            Questions are analyzed using predefined keywords.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div>
+                        <h3>Classify</h3>
+                        <p>
+                            Each question is categorized as Easy, Medium, or Hard.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">05</div>
+                    <div>
+                        <h3>Suggest</h3>
+                        <p>
+                            The system provides suggestions for creating a
+                            more balanced question paper.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Difficulty -->
+        <section class="about-card">
+
+            <h2>Difficulty Classification</h2>
+
+            <div class="difficulty-grid">
+
+                <div class="difficulty easy">
+                    <span>🟢</span>
+
+                    <h3>Easy</h3>
+
+                    <p>
+                        Define, List, Name, Identify
+                    </p>
+                </div>
+
+
+                <div class="difficulty medium">
+                    <span>🟡</span>
+
+                    <h3>Medium</h3>
+
+                    <p>
+                        Explain, Describe, Compare, Differentiate
+                    </p>
+                </div>
+
+
+                <div class="difficulty hard">
+                    <span>🔴</span>
+
+                    <h3>Hard</h3>
+
+                    <p>
+                        Analyze, Evaluate, Design, Justify, Create
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+        <section class="about-card">
+
+            <h2>Key Features</h2>
+
+            <div class="features">
+
+                <div class="feature">
+                    📄
+                    <h3>PDF Analysis</h3>
+                    <p>Upload and analyze examination papers.</p>
+                </div>
+
+                <div class="feature">
+                    📊
+                    <h3>Difficulty Analysis</h3>
+                    <p>Understand the Easy, Medium and Hard distribution.</p>
+                </div>
+
+                <div class="feature">
+                    💡
+                    <h3>Paper Suggestions</h3>
+                    <p>Get recommendations for a balanced paper.</p>
+                </div>
+
+                <div class="feature">
+                    📝
+                    <h3>PDF Generation</h3>
+                    <p>Generate a suggested question paper as a PDF.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Technology -->
+        <section class="about-card tech-section">
+
+            <h2>Technology Used</h2>
+
+            <div class="tech-list">
+
+                <span>Python</span>
+                <span>Flask</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>PyPDF2</span>
+                <span>ReportLab</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Goal -->
+        <section class="about-goal">
+
+            <h2>Our Goal</h2>
+
+            <p>
+                To make examination-paper analysis faster, simpler,
+                and more useful for creating balanced question papers.
+            </p>
+
+            <div class="goal-text">
+                Analyze. Understand. Improve.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Smart Examination Paper Difficulty Analyzer</p>
+        <p>Built with Python & Flask</p>
+    </footer>
+
+</body>
+</html>
